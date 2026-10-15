@@ -57,10 +57,10 @@ Notes:
   Counted in "Signed Artists". Spotify artist `1sdWhxn7YxWfsDIEUCwRwt` · Apple Music artist `1798636079` ·
   TikTok `@smokie_ceee` · YouTube `@smokie_cee`. No Instagram link yet — none could be verified.
   Spotify also has an empty duplicate profile (`4w8cimov72F0F1kefN5klH`) credited on *Confirm*; his distributor can merge the two.
-- **Label social links** (footer, and *Contact → Follow 7H*): Instagram `@7hmusicgroup` and YouTube `@7hmusicgroup` (the channel carries the
-  official 7H logo; no videos yet). Each is a round icon `<a>` inside a `.socials` block — copy one to add WhatsApp (`https://wa.me/<number>`),
-  TikTok, SoundCloud or LinkedIn, and keep the footer and the Contact copy in sync. The stand-in icons that pointed at Baranga's own
-  accounts are gone (his links are still in his footer column).
+- **Label social links** (footer, and *Contact → Follow 7H*): Instagram `@7hmusicgroup`, X `@7hmusicgroup`, YouTube `@7hmusicgroup`
+  (carries the official 7H logo) and SoundCloud `7h-music-group` (Kampala, UG). The YouTube channel and SoundCloud profile have no uploads yet.
+  Each is a round icon `<a>` inside a `.socials` block — copy one to add WhatsApp (`https://wa.me/<number>`), TikTok or LinkedIn
+  once those exist, and keep the footer and the Contact copy in sync. Links are stored without share/tracking parameters.
 - **News** (`#news`): six cards, newest first — Smokie Cee joins, Meet Mike 1ne, Demos open, then Baranga's album, Mr Fallback's *Kiwatto* and
   *Badman*. A card with `data-spotify` opens that link; the demos card is a plain `<a href="#contact">`. Keep the count a multiple of 3 so the grid ends on a full row.
 - **Now Playing players** are 352 px tall (Spotify's standard large embed) so every card lines up. The grid is 2 × 2; add an artist
