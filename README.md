@@ -1,17 +1,19 @@
 # 7H Music Group — Website
 
-The official site for **7H Music Group** — a Kampala-based record label, management and publishing house.
+The official site for **7H Music Group** — a Kampala-based record label offering distribution, publishing, management, booking and marketing.
 
 A pure static site: plain **HTML + CSS + vanilla JS**. No build step, no frameworks, no dependencies.
 
 ## Structure
 
 ```
-index.html      ← the whole site (home/landing)
+index.html      ← the home page (roster, music, services, news, blog teaser, contact)
+blog.html       ← the blog: industry news, filters, artist guides (served at /blog)
+styles.css      ← ONE stylesheet shared by index.html and blog.html
 404.html        ← branded 404 page (served automatically by Vercel)
 favicon.svg     ← tab icon (vector)
 favicon.png     ← tab icon (180px fallback / Apple touch icon)
-images/         ← photos, artist press shots, release cover art
+images/         ← photos, artist press shots, release cover art, service photos
 vercel.json     ← Vercel config (clean URLs)
 ```
 
@@ -65,6 +67,29 @@ Notes:
   *Badman*. A card with `data-spotify` opens that link; the demos card is a plain `<a href="#contact">`. Keep the count a multiple of 3 so the grid ends on a full row.
 - **Now Playing players** are 352 px tall (Spotify's standard large embed) so every card lines up. The grid is 2 × 2; add an artist
   by copying a `.listen-card` (an odd count automatically stretches the last card across the row).
+
+## Services section
+
+`#services` ("One House, Every Service") holds six photo cards — Records, Distribution, Publishing, Management, Booking & Live,
+Promotion & Marketing — each with a one-line description and four bullet points, followed by the *Create / Develop / Elevate*
+band (the tagline from the official 7H logo). To change a service, edit its `<a class="div-card">`; to add one, copy a card
+and add a 768 × 1376 photo in `images/` (keep the count a multiple of 3 so the grid ends on a full row).
+The contact form's topic list also has matching options (distribution, publishing, management, booking, marketing).
+
+## Blog
+
+`blog.html` is the industry-news blog (the home page shows three stories in *From the Blog*).
+
+- **Each story** is an `<article class="post" data-cat="…">` with a category chip, date, headline, a short **original** summary,
+  a *Why it matters* line and **Source** links to the publications it is based on. Do not paste article text — summarise and link.
+- **Filters** use the words in `data-cat` (`streaming`, `distribution`, `publishing`, `africa`, `live`; a story can have several).
+  New stories go at the top; update the story count in the page only if you change the markup (it is computed in the browser).
+- **Guides** are the four accordion items (`<details class="guide">`) — evergreen explainers on distribution, publishing, booking and
+  release marketing. They contain no label terms or fees on purpose.
+- Stories were written on 21 Oct 2026 from reporting by Music Ally, Music Business Worldwide, TechCrunch, The Verge, IFPI, Nile Post, URSB,
+  allAfrica, Sqoop, Capital FM Africa, Tech-ish and Financial Fortune Media. Figures are quoted as reported on the date shown.
+- `blog.html` has its own copy of the header, footer and a few lines of JavaScript (menu, filters, reveal). Keep the header links and the
+  footer in sync with `index.html` when you change them there.
 
 ## Contacts
 
