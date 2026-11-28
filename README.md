@@ -42,28 +42,43 @@ Notes:
 ## Editing
 
 - **Roster / releases / links:** all content is in `index.html` — each artist, release and link is clearly marked.
+- **Roster status** (as told by the label): **Baranga is signed to 7H**; **Mr Fallback and Quency are managed by 7H**; Mike 1ne is the
+  in-house producer. It shows as a gold line in each roster row (`.role-tag`), a ribbon on the phone thumbnail (`.role-ribbon`), the
+  Quency spotlight tag, the news card, the About copy, the meta tags and the stats row (1 Signed Artist · 2 Managed Artists ·
+  1 In-House Producer). If a status changes, update those places together — search for "Signed" and "Managed".
 - **Artist photos:** `images/artist-*.jpg` — replace a file with a real press photo of the same name (portrait orientation works best).
   `artist-mike-1ne.jpg` is the photo Mike 1ne supplied, cropped to a 4:5 portrait (the Instagram mute icon is cropped out).
-  `artist-smokie-cee.jpg` is currently the *Island Kiss* single artwork (his official profile image on Spotify, Apple Music and TikTok),
-  cropped 4:5 — replace it with a real portrait (same filename, 4:5, at least 640×800) once he supplies one.
+  `artist-quency.jpg` (tight 4:5 crop: roster hover card, mobile thumbnail, news card) and `quency-press.jpg` (looser 4:5 crop for his
+  spotlight block) are cropped from the press photo in his own press kit (`quencyepk.netlify.app`).
 - **Cover art:** `images/cover-*.jpg`.
 - Roster & social handles: Spotify, Apple Music, Instagram, TikTok and YouTube links live inline next to each artist.
+- **Mr Fallback (managed by 7H):** roster row 02, a Spotify *artist* player in *Now Playing* (it updates itself), and three cards in *Fresh Out*:
+  the EP *LO-CHAFU* (20 Nov 2026, six tracks), the single *Jennifer* (16 Oct 2026) and *Kiwatto* (credited Yolanchi Miller & Mr Fallback on
+  Apple Music and Spotify). Spotify artist `3T80e6ycqFcK1a7M8fE5VP` · Apple Music artist `1795137555` · Instagram `@mr_fallback01` ·
+  TikTok `@mrfallback6` · YouTube `@mrfallback01`. His other Apple Music entries (*Waze Okimanyi*, *Clean yout*, *Break That*, *Prettiana*) are
+  other artists' songs that feature him, so they are not shown as his releases.
+  **Adding a new release:** copy a card inside `#music`, change the Spotify/Apple links and drop a 640 × 640 cover into `images/`;
+  then retire the oldest card so the grid stays at 12 (a full last row at 3 columns and at 2).
 - **Mike 1ne (in-house producer & engineer):** roster row 03, three cards in *Fresh Out* (EP *Love Look What You Made Me Do*,
   single *Dance Di Night Away*, and his feature on Tungi's *Siteesa* — marked "Feature" and linked at track level), a Spotify
-  player in *Now Playing*, and a footer column. He is **not** counted in the "Signed Artists" stat (that counts Baranga,
-  Mr Fallback and Smokie Cee = 3); he has his own "In-House Producer" stat instead.
+  player in *Now Playing*, and a footer column. He is neither signed nor managed on the stats row: he has his own "In-House Producer" stat.
   Spotify artist `4DA5LBW4NWzVLcVSOrBLsI` · Apple Music artist `1840503931` · Instagram `@mike.1ne_` · TikTok `@mike.1ne_`.
   The footer's YouTube link is his auto-generated *Topic* channel — replace it with his own channel URL if he starts one.
-- **Smokie Cee:** roster row 04, two cards in *Fresh Out* (his single *Island Kiss* ft. Baranga, and Baranga's single *Confirm*,
-  which is co-billed to him), a Spotify player for *Island Kiss* in *Now Playing*, a footer column and a ticker line.
-  Counted in "Signed Artists". Spotify artist `1sdWhxn7YxWfsDIEUCwRwt` · Apple Music artist `1798636079` ·
-  TikTok `@smokie_ceee` · YouTube `@smokie_cee`. No Instagram link yet — none could be verified.
-  Spotify also has an empty duplicate profile (`4w8cimov72F0F1kefN5klH`) credited on *Confirm*; his distributor can merge the two.
+- **Quency:** roster row 04, a **spotlight block** under the roster list (`#quency`: tagline, bio, quick facts, the *Pg* video tile, more
+  official videos, shows played, and a *Book Quency* button that jumps to the contact form with *Booking an artist* pre-selected),
+  three cards in *Fresh Out* (*Do The Maths (Emu, Biri, Satu)* ft. Pryce Teeba & Elkay The Jaguar, *Pg*, and the EP *THR33 4 THR33*),
+  a Spotify artist player in *Now Playing*, the first news card, a footer column and a ticker line. Counted in "Managed Artists" (he is managed by 7H, not signed).
+  Spotify artist `4cd1RhZnbFFkmPgY4rmj7R` · Apple Music artist `1587395509` · Instagram `@quency_4sho` · TikTok `@quency_4sho` ·
+  YouTube `@quency4sho`. Sources: his link hub (`linktr.ee/uncleqrecords`) and press kit (`quencyepk.netlify.app` — photo, tagline,
+  bio facts, videos, shows). His personal booking email and phone numbers from the press kit are deliberately **not** published;
+  bookings go through the label's contact form / inbox. Apple also carries a second, duplicate Quency profile (`6773025034`) that
+  holds his newest releases — the artist buttons stay on `1587395509` (full catalogue + bio) and the release cards link straight to
+  each release page, so they work either way.
 - **Label social links** (footer, and *Contact → Follow 7H*): Instagram `@7hmusicgroup`, X `@7hmusicgroup`, YouTube `@7hmusicgroup`
   (carries the official 7H logo) and SoundCloud `7h-music-group` (Kampala, UG). The YouTube channel and SoundCloud profile have no uploads yet.
   Each is a round icon `<a>` inside a `.socials` block — copy one to add WhatsApp (`https://wa.me/<number>`), TikTok or LinkedIn
   once those exist, and keep the footer and the Contact copy in sync. Links are stored without share/tracking parameters.
-- **News** (`#news`): six cards, newest first — Smokie Cee joins, Meet Mike 1ne, Demos open, then Baranga's album, Mr Fallback's *Kiwatto* and
+- **News** (`#news`): six cards, newest first — Mr Fallback's *LO-CHAFU* EP, Quency joins, Meet Mike 1ne, Demos open, then Baranga's album and
   *Badman*. A card with `data-spotify` opens that link; the demos card is a plain `<a href="#contact">`. Keep the count a multiple of 3 so the grid ends on a full row.
 - **Now Playing players** are 352 px tall (Spotify's standard large embed) so every card lines up. The grid is 2 × 2; add an artist
   by copying a `.listen-card` (an odd count automatically stretches the last card across the row).
@@ -75,6 +90,19 @@ Promotion & Marketing — each with a one-line description and four bullet point
 band (the tagline from the official 7H logo). To change a service, edit its `<a class="div-card">`; to add one, copy a card
 and add a 768 × 1376 photo in `images/` (keep the count a multiple of 3 so the grid ends on a full row).
 The contact form's topic list also has matching options (distribution, publishing, management, booking, marketing).
+
+**Work with 7H** (`#work-with-us`, between the cards and the band) is the label's own wording of how artists can join:
+*Booking Agent* (shows only — any artist can use 7H as their booking agent, no need to be on the roster), *Under Management*
+(like Mr Fallback and Quency) and *Full Board* (signed, every service under one house — like Baranga). Each button jumps to the
+contact form with a topic and a starter line pre-filled (the booking one uses the form option *Booking agent for my shows*, which is
+different from *Booking an artist*, for promoters hiring a 7H artist).
+
+**Partners** (as told by the label: "we use Roc Nation Distribution to distribute all our music"), and 7H works with independent
+studios such as **Villagio Media, Pyong Recordz and Kanzi Studio**, among others. Some older catalogue entries in *Fresh Out* are credited to
+other labels on Apple Music, so the wording is "we distribute our music", not a per-release claim. They are shown as plain text names — no logos or
+links, because none were supplied (and a third-party logo needs permission). To add a studio, add a `<span>` to `.p-names`.
+The "200+ platforms" and the Spotify / Apple Music / TIDAL / TikTok list on the Distribution card come from Roc Nation's own
+pages (rocnation.com/music-faqs and rocnation.com/about); update them if that service changes.
 
 ## Blog
 
