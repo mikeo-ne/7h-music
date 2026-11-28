@@ -1,0 +1,43 @@
+/* Producer soundboard */
+.studio-board{margin:32px 0;padding:26px;background:linear-gradient(145deg,#181713,#101012 65%);border:1px solid var(--line);border-radius:12px}
+.studio-board .studio-label{color:var(--gold);font-size:10px;font-weight:800;letter-spacing:.22em;text-transform:uppercase}
+.studio-board h3{font-size:clamp(21px,2vw,28px);line-height:1.1;text-transform:uppercase;letter-spacing:-.02em;margin:12px 0}
+.about-copy .studio-board p{font-size:13px;line-height:1.6;color:rgba(244,241,234,.7);margin:0 0 18px}
+.studio-pads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stem-pad{text-align:left;min-height:126px;padding:16px;border:1px solid var(--line);border-radius:8px;background:#19191b;color:var(--ink);font:inherit;cursor:pointer;transition:border-color .25s,background .25s,transform .25s}
+.stem-pad:hover{border-color:var(--gold);transform:translateY(-2px)}
+.stem-pad.active{border-color:var(--gold);background:#252115}
+.stem-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:10px;letter-spacing:.15em}
+.stem-pad.active .stem-state{color:var(--gold)}
+.stem-pad strong{display:block;margin:16px 0 10px;font-size:14px}
+.stem-bars{height:20px;display:flex;align-items:end;gap:3px}.stem-bars i{width:4px;height:5px;background:var(--muted);border-radius:2px;transform-origin:bottom}
+.stem-pad.active .stem-bars i{background:var(--gold);animation:stem-pulse .65s ease-in-out infinite alternate}
+.stem-bars i:nth-child(2){animation-delay:-.3s!important}.stem-bars i:nth-child(3){animation-delay:-.1s!important}.stem-bars i:nth-child(4){animation-delay:-.5s!important}.stem-bars i:nth-child(5){animation-delay:-.2s!important}
+@keyframes stem-pulse{from{transform:scaleY(1)}to{transform:scaleY(3.8)}}
+.about-copy .studio-board .studio-status{font-size:11px;letter-spacing:.04em;margin:14px 0;color:var(--muted)}
+.studio-board .studio-book{display:flex;justify-content:center;text-align:center;padding:15px;font-size:10px;letter-spacing:.14em}
+
+/* Illustrative reach map and show selector */
+.reach{margin-top:100px;padding-top:50px;border-top:1px solid var(--line)}
+.reach-heading h3{font-size:clamp(30px,4vw,54px);line-height:1;text-transform:uppercase;margin:20px 0 14px}.reach-heading h3 span{color:var(--gold)}
+.reach-heading p{color:rgba(244,241,234,.7);font-size:14px;line-height:1.6;max-width:620px}
+.reach-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr);gap:20px;margin-top:30px}
+.reach-map{position:relative;min-height:420px;background:radial-gradient(ellipse at 55% 45%,#29251b,#121214 67%);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.africa-map{width:100%;height:100%;position:absolute;inset:0;fill:#2d2b27;stroke:#73684e;stroke-width:1.5}.africa-map .map-grid{fill:none;stroke:#48443b;stroke-width:1}
+.map-caption{position:absolute;bottom:15px;left:18px;color:var(--muted);font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.map-pin{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);min-width:44px;min-height:44px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.map-pin::before{content:"";position:absolute;width:12px;height:12px;top:12px;left:16px;border:2px solid #0a0a0b;border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px rgba(201,162,75,.2),0 0 20px var(--gold)}
+.map-pin span{position:absolute;top:30px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:800;white-space:nowrap;text-shadow:0 2px 5px #000}
+.map-pin[aria-pressed="true"]::before{background:#fff;box-shadow:0 0 0 6px rgba(201,162,75,.45),0 0 24px var(--gold)}
+.reach-side{display:grid;gap:14px}.reach-venues,.reach-card{border:1px solid var(--line);border-radius:12px;background:rgba(30,30,32,.7);backdrop-filter:blur(14px);padding:22px}
+.reach-venues{display:flex;flex-wrap:wrap;gap:8px}.reach-venues>span{width:100%;color:var(--muted);font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.2em;margin-bottom:4px}
+.reach-venues button{min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:rgba(10,10,11,.5);color:var(--ink);font:inherit;font-size:12px;text-align:left;cursor:pointer}
+.reach-venues button:hover,.reach-venues button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+.reach-card>span{color:var(--gold);font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}.reach-card h4{font-size:clamp(24px,2.6vw,34px);margin:12px 0;text-transform:uppercase}.reach-card p{font-size:13px;line-height:1.65;color:rgba(244,241,234,.72);margin:0 0 12px}.reach-card b{color:var(--ink)}.reach-card .btn{margin-top:8px;padding:14px 20px;font-size:10px;letter-spacing:.13em}
+@media(max-width:850px){.reach-layout{grid-template-columns:1fr}.reach-map{min-height:360px}.reach{margin-top:70px}}
+@media(max-width:480px){.studio-board{padding:18px}.stem-pad{padding:12px;min-height:110px}.reach-map{min-height:300px}.map-pin span{font-size:10px}.reach-card .btn{width:100%;justify-content:center}.reach-venues button{flex:1 1 100%}}
+@media(prefers-reduced-motion:reduce){.stem-pad.active .stem-bars i{animation:none;height:14px}.stem-pad{transition:none}}
+.map-pin.venue-pin::before{width:24px;height:24px;top:8px;left:10px;background:#191719;border:1px solid var(--gold);box-shadow:0 0 0 3px rgba(201,162,75,.13)}
+.map-pin.venue-pin span{top:11px;color:var(--gold);text-shadow:none;font-size:11px}
+.map-pin.venue-pin[aria-pressed="true"]::before{background:var(--gold)}
+.map-pin.venue-pin[aria-pressed="true"] span{color:#0a0a0b}
