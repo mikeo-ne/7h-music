@@ -642,3 +642,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 /* Temporary confirmation after selecting a Work With 7H inquiry. */
 .contact-form.reveal{transition:opacity .9s var(--ease),transform .9s var(--ease),border-color .35s,box-shadow .35s;scroll-margin-top:100px}
 .contact-form.is-highlighted{border-color:var(--gold);box-shadow:0 0 0 2px rgba(201,162,75,.25),0 0 28px rgba(201,162,75,.18)}
+
+/* ---------- BACKGROUND ANIMATION (bg-waves.js) ---------- */
+.bg-waves{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;mix-blend-mode:screen;opacity:.9}
+@media print{.bg-waves{display:none}}

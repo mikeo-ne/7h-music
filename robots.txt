@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+# Old copy of the site kept in the repo — keep it out of search results
+Disallow: /7h-music-group-site/
+
+Sitemap: https://7hmusicgroupug.vercel.app/sitemap.xml
