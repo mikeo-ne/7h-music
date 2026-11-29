@@ -136,6 +136,7 @@ const releases = [
 
   function play(release, scroll) {
     window.dispatchEvent(new Event('release-audio-start'));
+    window.dispatchEvent(new Event('release-selected'));
     playerTitle.textContent = `${release.artist} · ${release.title}`;
     playerLink.href = release.spotifyUrl;
     playerLink.textContent = release.embedUrl ? 'Open in Spotify →' : 'Search on Spotify →';
@@ -205,4 +206,51 @@ const releases = [
   search.addEventListener('input', render);
   sort.addEventListener('change', render);
   render();
+})();
+
+// Floating player: once a visitor starts listening, the Spotify player docks to the
+// bottom of the screen when they scroll away from "Now Playing", so the music keeps going.
+// The iframe is never moved in the page (that would reload it and stop playback);
+// only its card's CSS changes.
+(() => {
+  const section = document.getElementById('listen');
+  const grid = section && section.querySelector('.listen-grid');
+  const card = grid && grid.querySelector('.listen-card');
+  const player = document.getElementById('music-player');
+  const head = card && card.querySelector('.lc-head');
+  if (!card || !player || !head || !('IntersectionObserver' in window)) return;
+
+  let engaged = false, dismissed = false, inView = true;
+
+  const controls = document.createElement('div');
+  controls.className = 'dock-controls';
+  controls.innerHTML =
+    '<button type="button" class="dock-btn dock-back" aria-label="Back to the Now Playing section">↑ Player</button>' +
+    '<button type="button" class="dock-btn dock-close" aria-label="Hide the floating player">✕</button>';
+  head.appendChild(controls);
+
+  function update() {
+    const dock = engaged && !dismissed && !inView && !player.hidden;
+    if (dock === card.classList.contains('is-docked')) return;
+    if (dock) grid.style.minHeight = grid.offsetHeight + 'px';
+    card.classList.toggle('is-docked', dock);
+    document.body.classList.toggle('player-docked', dock);
+    if (!dock) grid.style.minHeight = '';
+  }
+
+  // Engaged when a release is picked from Fresh Out, or the visitor clicks into the Spotify player.
+  window.addEventListener('release-selected', () => { engaged = true; dismissed = false; update(); });
+  window.addEventListener('blur', () => {
+    setTimeout(() => { if (document.activeElement === player) { engaged = true; dismissed = false; update(); } }, 0);
+  });
+
+  new IntersectionObserver(entries => {
+    inView = entries[0].isIntersecting;
+    update();
+  }, { threshold: 0.15 }).observe(grid);
+
+  controls.querySelector('.dock-close').addEventListener('click', () => { dismissed = true; update(); });
+  controls.querySelector('.dock-back').addEventListener('click', () => {
+    section.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
 })();

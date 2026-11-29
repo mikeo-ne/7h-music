@@ -39,3 +39,18 @@
 
 @media(prefers-reduced-motion:reduce){#music .vinyl-disc{transition:none}#music .vinyl-shell:hover .vinyl-disc::after,#music .vinyl-shell.is-playing .vinyl-disc::after{animation:none}#music .music-release,#music .music-release:hover,#music .music-release:focus-within{transform:none}}
 #listen .music-player-note{font-size:12px;line-height:1.5;color:var(--muted);margin-bottom:14px}
+
+/* Floating player (docks while music is playing and "Now Playing" is off screen) */
+#listen .dock-controls{display:none;gap:6px;margin-left:auto}
+#listen .dock-btn{font:inherit;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 10px;cursor:pointer;min-height:32px}
+#listen .dock-btn:hover,#listen .dock-btn:focus-visible{border-color:var(--spot);color:var(--spot)}
+#listen .listen-card.is-docked{position:fixed;left:50%;bottom:16px;z-index:90;width:min(560px,calc(100% - 32px));transform:translateX(-50%);padding:10px 12px 12px;background:rgba(10,10,11,.94);border-color:rgba(29,185,84,.45);box-shadow:0 18px 50px rgba(0,0,0,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);animation:dock-in .35s var(--ease)}
+#listen .listen-card.is-docked:hover{transform:translateX(-50%)}
+#listen .listen-card.is-docked .lc-head{margin-bottom:8px;flex-wrap:nowrap}
+#listen .listen-card.is-docked .lc-pill{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;display:block}
+#listen .listen-card.is-docked .dock-controls{display:flex;flex-shrink:0}
+#listen .listen-card.is-docked .music-player-note,#listen .listen-card.is-docked .music-unavailable{display:none}
+#listen .listen-card.is-docked iframe{height:80px;border-radius:8px}
+body.player-docked{padding-bottom:130px}
+@keyframes dock-in{from{opacity:0;transform:translate(-50%,20px)}to{opacity:1;transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){#listen .listen-card.is-docked{animation:none}}

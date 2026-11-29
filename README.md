@@ -80,8 +80,28 @@ Notes:
   once those exist, and keep the footer and the Contact copy in sync. Links are stored without share/tracking parameters.
 - **News** (`#news`): six cards, newest first — Mr Fallback's *LO-CHAFU* EP, Quency joins, Meet Mike 1ne, Demos open, then Baranga's album and
   *Badman*. A card with `data-spotify` opens that link; the demos card is a plain `<a href="#contact">`. Keep the count a multiple of 3 so the grid ends on a full row.
+- **Floating player:** once a visitor picks a release in *Fresh Out* or clicks into the Spotify player, the *Now Playing* card docks
+  to the bottom of the screen when they scroll away, so the music keeps playing. It has "↑ Player" and ✕ (hide) buttons and comes back
+  on the next release they pick. The code is at the end of `music.js` and the bottom of `music.css`; the iframe is never moved in the page,
+  because moving it would reload it and stop playback.
 - **Now Playing players** are 352 px tall (Spotify's standard large embed) so every card lines up. The grid is 2 × 2; add an artist
   by copying a `.listen-card` (an odd count automatically stretches the last card across the row).
+
+## Background animation
+
+`bg-waves.js` draws slow gold sound waves and drifting dust on one fixed canvas behind the whole site (home and blog).
+It is blended with *screen* so it glows over the dark sections and photos without changing text colour, runs at about 30 fps,
+pauses when the tab is hidden, and shows one still frame for visitors who turn on reduced motion. Brightness of each wave is the
+`alpha` value in the `waves` list at the top of the file; the canvas style is at the end of `styles.css`.
+
+## SEO
+
+- Both pages carry a canonical link, Open Graph and Twitter/X card tags with full image URLs, and structured data (JSON-LD):
+  the label as an Organization with its socials, the website, the four roster members with their Spotify / Instagram / YouTube
+  profiles, and the blog as a Blog. Update the JSON-LD in `<head>` when the roster or socials change.
+- `robots.txt` lets search engines crawl the site, keeps the old copy in `7h-music-group-site/` out of results, and points to `sitemap.xml`.
+- All URLs use `https://7hmusicgroupug.vercel.app` — change them in both pages, `robots.txt` and `sitemap.xml` if the site moves to its own domain.
+- After deploying, add the site in Google Search Console and submit `/sitemap.xml`.
 
 ## Services section
 
