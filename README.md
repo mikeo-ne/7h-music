@@ -80,6 +80,10 @@ Notes:
   once those exist, and keep the footer and the Contact copy in sync. Links are stored without share/tracking parameters.
 - **News** (`#news`): six cards, newest first — Mr Fallback's *LO-CHAFU* EP, Quency joins, Meet Mike 1ne, Demos open, then Baranga's album and
   *Badman*. A card with `data-spotify` opens that link; the demos card is a plain `<a href="#contact">`. Keep the count a multiple of 3 so the grid ends on a full row.
+- **Floating player:** once a visitor picks a release in *Fresh Out* or clicks into the Spotify player, the *Now Playing* card docks
+  to the bottom of the screen when they scroll away, so the music keeps playing. It has "↑ Player" and ✕ (hide) buttons and comes back
+  on the next release they pick. The code is at the end of `music.js` and the bottom of `music.css`; the iframe is never moved in the page,
+  because moving it would reload it and stop playback.
 - **Now Playing players** are 352 px tall (Spotify's standard large embed) so every card lines up. The grid is 2 × 2; add an artist
   by copying a `.listen-card` (an odd count automatically stretches the last card across the row).
 
