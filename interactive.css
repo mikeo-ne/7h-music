@@ -41,3 +41,11 @@
 .map-pin.venue-pin span{top:11px;color:var(--gold);text-shadow:none;font-size:11px}
 .map-pin.venue-pin[aria-pressed="true"]::before{background:var(--gold)}
 .map-pin.venue-pin[aria-pressed="true"] span{color:#0a0a0b}
+/* Audio stays local to the visitor's browser; no upload to the server. */
+.stem-slot{min-width:0;display:flex;flex-direction:column;gap:7px}
+.stem-slot .stem-pad{width:100%}
+.stem-upload{display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px;border:1px solid var(--line);border-radius:6px;color:var(--gold);font-size:11px;font-weight:700;text-align:center;cursor:pointer}
+.stem-upload:hover{border-color:var(--gold)}
+.stem-file{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.stem-slot:focus-within .stem-upload{outline:2px solid var(--gold);outline-offset:2px}
+.stem-filename{display:block;color:var(--muted);font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

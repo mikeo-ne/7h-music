@@ -2,78 +2,101 @@
   const pads = [...document.querySelectorAll('.stem-pad')];
   const status = document.getElementById('studio-status');
   const enabled = { drums: false, bass: false, melody: false, vocal: false };
-  let context, master, gains, timer, nextTime, step = 0, generation = 0;
-  const stepDuration = 60 / 110 / 4;
+  const buffers = {}, voices = {}, uploads = {};
+  let context, epoch = null, generation = 0;
+  const maxFileSize = 20 * 1024 * 1024;
 
+  function getContext() {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) throw new Error('Web Audio is not supported');
+    if (!context) context = new AudioContextClass();
+    return context;
+  }
   function updatePads() {
     pads.forEach(pad => {
-      const active = enabled[pad.dataset.stem];
+      const key = pad.dataset.stem, active = enabled[key];
       pad.setAttribute('aria-pressed', String(active));
       pad.classList.toggle('active', active);
-      pad.querySelector('.stem-state').textContent = active ? 'ON' : 'OFF';
+      pad.querySelector('.stem-state').textContent = active ? 'ON' : buffers[key] ? 'OFF' : 'NO AUDIO';
     });
     const count = Object.values(enabled).filter(Boolean).length;
-    status.textContent = count ? `${count} demo ${count === 1 ? 'layer' : 'layers'} active · tap to mute` : 'All layers muted. Tap a pad to start.';
+    status.textContent = count ? `${count} ${count === 1 ? 'layer' : 'layers'} active · tap to mute` : 'Choose audio files, then tap a pad to play.';
+  }
+  function stopVoices() {
+    Object.values(voices).forEach(voice => { voice.source.stop(); voice.source.disconnect(); voice.gain.disconnect(); });
+    Object.keys(voices).forEach(key => delete voices[key]);
+    epoch = null;
   }
   function stopAll() {
     generation++;
-    if (timer) clearInterval(timer);
-    timer = null;
-    if (master) master.disconnect();
-    master = null; gains = null;
+    stopVoices();
     Object.keys(enabled).forEach(key => enabled[key] = false);
     updatePads();
   }
-  function tone(layer, frequency, time, duration, shape, volume, endFrequency) {
-    const osc = context.createOscillator(), envelope = context.createGain();
-    osc.type = shape; osc.frequency.setValueAtTime(frequency, time);
-    if (endFrequency) osc.frequency.exponentialRampToValueAtTime(endFrequency, time + duration);
-    envelope.gain.setValueAtTime(.0001, time);
-    envelope.gain.exponentialRampToValueAtTime(volume, time + .01);
-    envelope.gain.exponentialRampToValueAtTime(.0001, time + duration);
-    osc.connect(envelope).connect(gains[layer]); osc.start(time); osc.stop(time + duration + .01);
+  function startVoice(key) {
+    const buffer = buffers[key];
+    const source = context.createBufferSource(), gain = context.createGain();
+    source.buffer = buffer; source.loop = true; gain.gain.value = enabled[key] ? 0.45 : 0;
+    source.connect(gain).connect(context.destination);
+    const when = context.currentTime + .04;
+    if (epoch === null) epoch = when;
+    // Each stem shares the same timeline; matching loop lengths and tempo stay aligned.
+    const offset = Math.max(0, when - epoch) % buffer.duration;
+    source.start(when, offset);
+    voices[key] = { source, gain };
   }
-  function schedule() {
-    while (nextTime < context.currentTime + .12) {
-      const beat = step % 16;
-      if (beat % 4 === 0) tone('drums', 140, nextTime, .14, 'sine', .5, 45);
-      if (beat === 4 || beat === 12) tone('drums', 230, nextTime, .08, 'triangle', .22, 95);
-      if (beat % 2 === 0) tone('drums', 3200, nextTime, .035, 'square', .018, 1800);
-      if ([0, 3, 6, 10, 14].includes(beat)) tone('bass', [55, 65.4, 73.4, 65.4][Math.floor(beat / 4)], nextTime, .19, 'sine', .35, 45);
-      if ([0, 2, 5, 7, 10, 13].includes(beat)) tone('melody', [440, 523.25, 587.33, 659.25, 523.25, 440][[0, 2, 5, 7, 10, 13].indexOf(beat)], nextTime, .18, 'triangle', .18);
-      if ([3, 7, 11, 15].includes(beat)) tone('vocal', beat % 8 === 3 ? 330 : 392, nextTime, .11, 'sawtooth', .06, beat % 8 === 3 ? 440 : 330);
-      nextTime += stepDuration; step++;
-    }
-  }
-  async function start() {
-    const currentGeneration = ++generation;
+  document.querySelectorAll('.stem-file').forEach(input => input.addEventListener('change', async () => {
+    const key = input.dataset.upload, file = input.files[0];
+    if (!file) return;
+    const request = uploads[key] = (uploads[key] || 0) + 1;
+    if (file.size > maxFileSize) { status.textContent = 'Please choose an audio file under 20 MB.'; input.value = ''; return; }
     try {
-      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContextClass) throw new Error('Web Audio is not supported');
-      if (!context) context = new AudioContextClass();
-      await context.resume();
-      if (currentGeneration !== generation || !Object.values(enabled).some(Boolean)) return;
-      if (context.state !== 'running') throw new Error('Audio could not start');
-      window.dispatchEvent(new Event('studio-audio-start'));
-      master = context.createGain(); master.gain.value = .45; master.connect(context.destination);
-      gains = {};
-      Object.keys(enabled).forEach(key => { gains[key] = context.createGain(); gains[key].gain.value = enabled[key] ? 1 : 0; gains[key].connect(master); });
-      step = 0; nextTime = context.currentTime + .04; schedule(); timer = setInterval(schedule, 25);
+      status.textContent = `Loading ${file.name}…`;
+      const decoded = await getContext().decodeAudioData(await file.arrayBuffer());
+      if (uploads[key] !== request) return;
+      if (!decoded.duration) throw new Error('Empty audio file');
+      if (voices[key]) { voices[key].source.stop(); voices[key].source.disconnect(); voices[key].gain.disconnect(); delete voices[key]; }
+      buffers[key] = decoded;
+      document.getElementById(`stem-name-${key}`).textContent = file.name;
+      if (epoch !== null) startVoice(key);
+      updatePads();
+      const lengths = Object.values(buffers).map(buffer => buffer.duration);
+      if (lengths.length > 1 && Math.max(...lengths) - Math.min(...lengths) > .05) status.textContent = 'Loops have different lengths and may drift. Use matching lengths and tempo for sync.';
     } catch (error) {
-      if (currentGeneration !== generation) return;
-      stopAll(); status.textContent = 'Audio unavailable in this browser. Please check your audio settings.';
+      if (uploads[key] !== request) return;
+      status.textContent = 'Could not read that audio file. Try a supported MP3, WAV, or M4A file.';
+      console.warn('Soundboard audio unavailable:', error);
+    } finally { if (uploads[key] === request) input.value = ''; }
+  }));
+  pads.forEach(pad => pad.addEventListener('click', async () => {
+    const key = pad.dataset.stem;
+    if (!buffers[key]) { status.textContent = 'Choose an audio file for this pad first.'; return; }
+    if (enabled[key]) {
+      enabled[key] = false;
+      if (voices[key]) voices[key].gain.gain.setTargetAtTime(0, context.currentTime, .01);
+      if (!Object.values(enabled).some(Boolean)) stopAll(); else updatePads();
+      return;
+    }
+    const request = ++generation;
+    try {
+      const audio = getContext();
+      await audio.resume();
+      if (request !== generation) return;
+      if (audio.state !== 'running') throw new Error('Audio could not start');
+      window.dispatchEvent(new Event('studio-audio-start'));
+      enabled[key] = true;
+      if (epoch === null) Object.keys(buffers).forEach(startVoice);
+      else if (!voices[key]) startVoice(key);
+      if (voices[key]) voices[key].gain.gain.setTargetAtTime(.45, audio.currentTime, .01);
+      updatePads();
+    } catch (error) {
+      if (request !== generation) return;
+      status.textContent = 'Audio unavailable. Check your browser audio settings.';
       console.warn('Soundboard audio unavailable:', error);
     }
-  }
-  pads.forEach(pad => pad.addEventListener('click', () => {
-    const key = pad.dataset.stem;
-    enabled[key] = !enabled[key];
-    updatePads();
-    if (!Object.values(enabled).some(Boolean)) { stopAll(); return; }
-    if (gains) gains[key].gain.setTargetAtTime(enabled[key] ? 1 : 0, context.currentTime, .01);
-    else start();
   }));
   window.addEventListener('release-audio-start', stopAll);
+  updatePads();
 
   const places = {
     kampala: { title: 'Kampala', kicker: 'Listener hub · Uganda', description: 'Quency is based in Kampala and has listeners across Uganda. City-level listener figures are not available here.', booking: 'city' },
